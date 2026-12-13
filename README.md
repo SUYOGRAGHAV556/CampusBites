@@ -70,6 +70,19 @@ mvnw.cmd spring-boot:run
 ./mvnw spring-boot:run
 ```
 
+For deployments, configure these environment variables instead of editing `application.properties`:
+
+| Variable | Purpose |
+|---|---|
+| `DB_URL` | JDBC connection URL |
+| `DB_DRIVER` | JDBC driver class |
+| `DB_USERNAME` | Database username |
+| `DB_PASSWORD` | Database password |
+| `DB_DIALECT` | Hibernate dialect |
+| `CANTEEN_ADMIN_PASSWORD` | Owner/Admin portal password |
+| `CANTEEN_KITCHEN_PASSWORD` | Kitchen KDS portal password |
+| `H2_CONSOLE_ENABLED` | Set to `false` outside local development |
+
 ### Accessing the Portals:
 | Portal | URL | Description |
 |---|---|---|

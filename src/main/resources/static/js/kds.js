@@ -18,6 +18,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Elapsed timer ticker every second
     setInterval(updateElapsedTimers, 1000);
+    setInterval(() => {
+        if (kdsState.isAuthenticated) fetchActiveOrders();
+    }, 5000);
 });
 
 // ------------------------------------------------------------------------------
@@ -276,12 +279,16 @@ function handleOrderUpdated(updatedOrder) {
 // ------------------------------------------------------------------------------
 async function fetchActiveOrders() {
     try {
-        const res = await fetch('/api/orders/kds/active');
-        if (!res.ok) throw new Error('Failed to fetch active orders');
+        const res = await fetch('/api/orders/kds/active', { cache: 'no-store' });
+        if (!res.ok) throw new Error(`Failed to fetch active orders (${res.status})`);
         kdsState.orders = await res.json();
+        document.getElementById('kdsFetchError').classList.add('hidden');
         renderKdsBoard();
     } catch (err) {
         console.error('KDS Fetch error:', err);
+        const errorBanner = document.getElementById('kdsFetchError');
+        errorBanner.textContent = `Unable to refresh kitchen orders. ${err.message}`;
+        errorBanner.classList.remove('hidden');
     }
 }
 
